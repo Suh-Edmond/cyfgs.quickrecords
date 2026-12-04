@@ -18,6 +18,7 @@ export default {
         ["All Members", "ALL_MEMBERS"],
         ["A Member", "A_MEMBER"],
         ["Grouped members", "GROUPED_MEMBERS"],
+        ["General", "GENERAL"],
         ["All", "ALL"],
       ]),
       payment_frequencies: new Map([
@@ -26,6 +27,7 @@ export default {
         ["One-time", "ONE_TIME"],
         ["All", "ALL"],
         ["Weekly", "WEEKLY"],
+        ["General", "GENERAL"],
       ]),
       payment_states: new Map([
         ["Pending", "PENDING"],

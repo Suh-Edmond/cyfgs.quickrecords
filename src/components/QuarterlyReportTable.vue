@@ -19,9 +19,7 @@
       <div class="col-1 col-md-1 col-sm-12 col-xs-12"></div>
       <div class="col-10 col-md-10 col-sm-12 col-xs-12">
         <div class="text-center q-pt-md">
-          <label class="income_heading"
-            >{{ $t("app.income") }} (XAF)</label
-          >
+          <label class="income_heading">{{ $t("app.income") }} (XAF)</label>
         </div>
 
         <!---------------------------------------------------------------------START OF INCOME LIST---------------------------------------------------------->
@@ -276,7 +274,16 @@
               </div>
               <div class="col-md-2 column_details"></div>
               <div class="col-md-2 column_details"></div>
-              <div class="col-md-2 column_details_end"></div>
+              <div
+                class="col-md-2 column_details_end text-bold"
+                v-if="expenditures.items.length === 0"
+              >
+                {{ Number(expenditures.total).toLocaleString() }}
+              </div>
+              <div
+                class="col-md-2 column_details_end"
+                v-if="expenditures.items.length > 0"
+              ></div>
             </div>
 
             <!-----------------------------------------START OF ACTIVITIES UNDER A CATEGORY--------------------------------->
@@ -377,9 +384,7 @@
       <div class="col-md-1 col-sm-1 col-xs-1"></div>
       <div class="col-md-10 col-xs-12 col-sm-12">
         <div class="q-my-md text-center">
-          <label class="summary"
-            >{{ $t("app.summary") }} (XAF)</label
-          >
+          <label class="summary">{{ $t("app.summary") }} (XAF)</label>
         </div>
         <div class="row table_header">
           <div class="col-1 col-md-1 columns text-bold text-left">
@@ -444,9 +449,7 @@
             class="col-md-6 text-bold text-center text-uppercase admin_details"
           >
             <div>
-              <label class="admin_title"
-                >{{ $t("app.finSec") }} </label
-              ><br />
+              <label class="admin_title">{{ $t("app.finSec") }} </label><br />
               <span
                 class="admin_name"
                 v-for="fin_sec in getFinancialSecretary"
@@ -464,9 +467,7 @@
             class="col-md-6 text-bold text-center text-uppercase admin_details"
           >
             <div>
-              <label class="admin_title">{{
-                $t("app.treasurer")
-              }}</label
+              <label class="admin_title">{{ $t("app.treasurer") }}</label
               ><br />
               <span
                 class="admin_name"
@@ -489,9 +490,7 @@
             class="col-md-12 text-bold text-center text-uppercase admin_details"
           >
             <div>
-              <label class="admin_title">{{
-                $t("app.president")
-              }}</label
+              <label class="admin_title">{{ $t("app.president") }}</label
               ><br />
               <span
                 class="admin_name"
@@ -551,6 +550,8 @@ export default {
     },
 
     getTotalExpenditure() {
+      console.log(this.$store.getters.getReportData);
+
       return this.$store.getters.getReportData.length > 0
         ? this.$store.getters.getReportData[3].total_expenditure
         : 0;

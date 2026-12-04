@@ -442,8 +442,8 @@
                     <label
                       class="text-bold text-warning registration_status_msg"
                       >{{ $t("app.notCompletedRegistration") }}:
-                      <span v-if="getCurrentYear">{{
-                        getCurrentYear.year
+                      <span v-if="getActiveYear">{{
+                        getActiveYear.year
                       }}</span></label
                     >
                   </div>
@@ -465,8 +465,8 @@
                     <label
                       class="text-bold text-secondary registration_status_msg"
                       >{{ $t("app.hasCompletedRegistration") }}:
-                      <span v-if="getCurrentYear">{{
-                        getCurrentYear.year
+                      <span v-if="getActiveYear">{{
+                        getActiveYear.year
                       }}</span></label
                     >
                   </div>
@@ -1293,7 +1293,7 @@ export default {
       return this.data1.length < 0;
     },
 
-    getCurrentYear() {
+    getActiveYear() {
       return LocalStorage.getItem("data").current_session;
     },
   },
@@ -1701,7 +1701,6 @@ export default {
         .dispatch("getRequest", payload)
         .then((res) => {
           if (res !== undefined && res.data.length > 0) {
-
             res.data.forEach((ele) => {
               this.due_amount += ele.balance;
               this.data.push({
